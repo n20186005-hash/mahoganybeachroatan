@@ -67,6 +67,7 @@ export type LocaleMessages = Record<string, any>;
 function alternateNames(locale: string): string[] {
   if (locale === 'zh') {
     return [
+      'Isla Tropicale',
       ATTRACTION.shortName,
       '桃花心木湾邮轮码头',
       'Mahogany Bay Roatán',
@@ -74,9 +75,9 @@ function alternateNames(locale: string): string[] {
     ];
   }
   if (locale === 'es') {
-    return [ATTRACTION.shortName, 'Terminal de Cruceros Mahogany Bay', 'Mahogany Bay Roatán'];
+    return ['Isla Tropicale', ATTRACTION.shortName, 'Terminal de Cruceros Mahogany Bay', 'Mahogany Bay Roatán'];
   }
-  return [ATTRACTION.shortName, 'Mahogany Bay Roatán', 'Mahogany Bay Cruise Port'];
+  return ['Isla Tropicale', ATTRACTION.shortName, 'Mahogany Bay Roatán', 'Mahogany Bay Cruise Port'];
 }
 
 /** TouristAttraction 结构化数据 */

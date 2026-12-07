@@ -1,5 +1,5 @@
 import { ATTRACTION } from '@/lib/site';
-import { nearbyLabels, mapSearch, type Locale } from '@/lib/nearby';
+import { nearbyLabels, portOfRoatanMap, type Locale } from '@/lib/nearby';
 
 const labels = {
   en: {
@@ -42,7 +42,7 @@ export default function PortVisitorInfo({ locale, compare }: { locale: Locale; c
     operator: 'Royal Caribbean Group / ITM Group',
     access: copy.cityAccess,
     hours: copy.cityHours,
-    map: mapSearch('Port of Roatan', 'Coxen Hole'),
+    map: portOfRoatanMap,
     rating: t.reviews,
     source: 'https://roatantourismbureau.com/port-of-roatan',
   });
@@ -63,6 +63,9 @@ export default function PortVisitorInfo({ locale, compare }: { locale: Locale; c
           </div>
         ))}
       </div>
+      <a href={`/${locale}/nearby/port-of-roatan`} className="inline-block mt-4 underline" style={{ color: 'var(--accent)' }}>
+        {{ en: 'Port of Roatan directions (Coxen Hole)', es: 'Cómo llegar al Puerto de Roatán (Coxen Hole)', zh: '罗阿坦港邮轮码头导航（科克森霍尔）' }[locale]}
+      </a>
     </section>
   );
 }

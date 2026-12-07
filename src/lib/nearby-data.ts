@@ -10,7 +10,7 @@ export type Place = {
   transport: Text;
   operator?: string;
   hours?: Text;
-  photo?: { src: string; width: number; height: number; source: string };
+  photo?: { src: string; width: number; height: number; source: string; caption?: Text };
 };
 
 const bureau = 'https://roatantourismbureau.com';
@@ -177,4 +177,19 @@ export const places = [
     ["Ask which amenities your pass covers. Travelers who need step-free access can confirm the route from parking to the facilities before booking.", "Pregunta qué servicios incluye el pase. Si necesitas evitar escalones, confirma el trayecto desde el aparcamiento antes de reservar.", "先问清日票包含哪些设施。需要无台阶通道的游客可在预订前确认停车位到设施的路线。"],
     ["Tell your driver you want Sol y Mar in Sandy Bay, and agree to meet back at the parking entrance.", "Indica al conductor Sol y Mar en Sandy Bay y acuerda la recogida en la entrada del estacionamiento.", "告诉司机目的地是沙湾的太阳与海俱乐部，回程约在停车场入口。"],
     { operator: "Mayan Princess", photo: { src: "/nearby/sol-y-mar.webp", width: 300, height: 300, source: "https://discoverroatan.net/wp-content/uploads/2018/06/Sol-Y-Mar-Beach-Club-All-Inclusive--300x300.jpg" } }),
+  place('diamond-rock', ['Diamond Rock', 'Diamond Rock', '钻石岩村'], 'José Santos Guardiola', `${bureau}/port-royal-roatan`,
+    ['Diamond Rock is a small East End community on the road toward Camp Bay. The north shore in this area opens onto the Caribbean.', 'Diamond Rock es una pequeña comunidad del este de Roatán en la ruta hacia Camp Bay. La costa norte de esta zona mira al Caribe.', '钻石岩村位于罗阿坦岛东部通往坎普湾的路上，北侧海岸面向加勒比海。'],
+    ['Use Diamond Rock as a short village stop on the way to Camp Bay or as the meeting area for a Marble Hill booking. For a beach day with a documented public entrance, continue to Camp Bay Beach.', 'Haz una parada breve en Diamond Rock de camino a Camp Bay o coordina aquí el encuentro para tu reserva en Marble Hill. Para un día de playa con acceso público documentado, sigue hasta Camp Bay Beach.', '可在前往坎普湾途中短停钻石岩村，或按 Marble Hill 的预订安排接送。若想找有明确公共通道的海滩，继续前往坎普湾海滩。'],
+    ['Follow the East End road toward Camp Bay. The map points to the village; meet your driver at a named stop before taking any side road toward the coast.', 'Sigue la carretera del este hacia Camp Bay. El mapa señala el pueblo. Acuerda con tu conductor una parada concreta antes de tomar un desvío hacia la costa.', '沿岛东主路往坎普湾方向行驶。地图定位到村落，转向海边支路前请先与司机约好具体停车点。'],
+    { photo: { src: '/nearby/diamond-rock.webp', width: 900, height: 506, source: `${bureau}/port-royal-roatan`, caption: ['Diamond Rock coastline, as shown by the Roatán Tourism Bureau', 'Costa de Diamond Rock, en una foto de la Oficina de Turismo de Roatán', '钻石岩一带海岸，罗阿坦旅游局供图'] } }),
+  place('marble-hill', ['The Resort at Marble Hill', 'The Resort at Marble Hill', '马布尔山度假村'], 'Diamond Rock', 'https://stays.regenera.luxury/properties/the-resort-at-marble-hill',
+    ['A hillside coastal resort at the former Marble Hill Farms, with a restaurant and a dive operation on Roatán’s East End.', 'Complejo costero en una ladera de la antigua Marble Hill Farms, con restaurante y centro de buceo en el este de Roatán.', '度假村位于原马布尔山农场的临海山坡上，设有餐厅和潜水服务。'],
+    ['Ask reception about restaurant reservations for outside visitors before building your itinerary around lunch. If you plan to dive, book through the operator and coordinate your return to the ship.', 'Pregunta en recepción si el restaurante acepta reservas de visitantes. Si vas a bucear, reserva con el operador y coordina la vuelta al barco.', '若打算来吃午餐，先向前台确认是否接受非住客预订。计划潜水可先联系运营方，再安排回船时间。'],
+    ['Use the full resort name and Diamond Rock Road for the driver. Set the pickup at resort reception.', 'Indica al conductor el nombre completo del complejo y Diamond Rock Road. Fija la recogida en recepción.', '把度假村全名与 Diamond Rock Road 一并发给司机，回程约在接待处上车。'],
+    { operator: 'The Resort at Marble Hill', photo: { src: '/nearby/marble-hill.webp', width: 900, height: 505, source: 'https://stays.regenera.luxury/properties/the-resort-at-marble-hill' } }),
+  place('jonesville-point-marina', ['Jonesville Point Marina', 'Marina de Jonesville Point', '琼斯维尔角游艇码头'], 'Jonesville Point', 'https://www.jonesvillepointmarina.com/',
+    ['A private marina on the sheltered Jonesville Point Bight with a waterfront restaurant, guest accommodation and a dive center.', 'Una marina privada en la protegida ensenada de Jonesville Point, con restaurante frente al agua, alojamiento y centro de buceo.', '游艇码头坐落在琼斯维尔角的避风水湾内，设有临水餐厅、住宿和潜水中心。'],
+    ['Contact the marina if you are coming for lunch or a scheduled water activity. The waterfront restaurant looks across the slips and into the bight.', 'Contacta con la marina si vas a comer o tienes prevista una actividad acuática. Desde el restaurante se ven los amarres y la ensenada.', '计划来用餐或参加水上活动时先联系码头。从临水餐厅能看到泊位和海湾。'],
+    ['For arrival by car, give the driver Jonesville Point Road and the marina name. If arriving by water, arrange the berth or meeting dock with the marina first.', 'Si llegas en coche, indica Jonesville Point Road y el nombre de la marina. Si llegas por agua, coordina antes el amarre o el muelle de encuentro.', '乘车前往时，向司机提供 Jonesville Point Road 和码头全名；从水上抵达则先与码头约好泊位或会合栈桥。'],
+    { operator: 'Jonesville Point Marina', photo: { src: '/nearby/jonesville-point-marina.webp', width: 900, height: 450, source: 'https://roatan.online/jonesville-point-marina' } }),
 ] satisfies Place[];

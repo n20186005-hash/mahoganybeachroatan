@@ -19,3 +19,13 @@ export function localize(value: LocalText, locale: Locale) {
 export function mapSearch(name: string, area: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${area}, Roatán, Honduras`)}`;
 }
+
+export const portOfRoatanMap = 'https://www.google.com/maps/search/?api=1&query=Port%20of%20Roatan%20Cruise%20Terminal%2C%20Coxen%20Hole%2C%20Honduras';
+
+export function nearbyMap(slug: string, name: string, area: string) {
+  if (slug === 'port-of-roatan') return portOfRoatanMap;
+  if (slug === 'diamond-rock') return 'https://www.google.com/maps/search/?api=1&query=16.41857%2C-86.32628';
+  return mapSearch(name, area);
+}
+
+export const eastEndSlugs = ['diamond-rock', 'marble-hill', 'camp-bay-beach', 'paya-bay', 'jonesville-point-marina', 'jonesville', 'oak-ridge', 'calabash-bight', 'port-royal', 'santa-elena', 'punta-gorda'];

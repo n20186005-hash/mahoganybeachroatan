@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import { buildTopicBreadcrumbSchema, buildTopicFaqSchema, buildTopicMetadata } from '@/lib/topic-seo';
 import { BASE_URL } from '@/lib/site';
 import { nearbyRating } from '@/lib/nearby-ratings';
-import { nearbyLabels, places, localize, mapSearch, type Locale } from '@/lib/nearby';
+import { nearbyLabels, places, localize, nearbyMap, eastEndSlugs, type Locale } from '@/lib/nearby';
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -34,7 +34,7 @@ export default async function NearbyPlace({ params }: Props) {
   const labels = nearbyLabels[locale];
   const name = localize(place.name, locale);
   const intro = localize(place.intro, locale);
-  const map = mapSearch(place.name[0], place.area);
+  const map = nearbyMap(slug, place.name[0], place.area);
   const rating = nearbyRating(slug, locale);
   const questions = {
     en: ['What’s the best way to get there?', 'What should I do first?', 'When should I head back to the ship?'],
@@ -43,7 +43,11 @@ export default async function NearbyPlace({ params }: Props) {
   }[locale];
   const answers = [localize(place.transport, locale), localize(place.advice, locale), labels.port];
   const faq = questions.map((q, index) => ({ q, a: answers[index] }));
-  const related = places.filter((entry) => entry.area === place.area && entry.slug !== slug).slice(0, 4);
+  const eastIndex = eastEndSlugs.indexOf(slug);
+  const related = eastIndex === -1
+    ? places.filter((entry) => entry.area === place.area && entry.slug !== slug).slice(0, 4)
+    : eastEndSlugs.slice(Math.max(0, eastIndex - 2), eastIndex + 3)
+      .flatMap((id) => places.filter((entry) => entry.slug === id && id !== slug));
   const url = `${BASE_URL}/${locale}/nearby/${slug}`;
   const schema = {
     '@context': 'https://schema.org',
@@ -78,12 +82,16 @@ export default async function NearbyPlace({ params }: Props) {
             <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>{name}</h1>
             <p className="text-lg leading-relaxed mb-4">{intro}</p>
             <a href={map} className="underline mr-5" style={{ color: 'var(--accent)' }}>{labels.map}</a>
+            {slug === 'port-of-roatan' && (
+              <a href={`/${locale}/isla-tropicale-roatan`} className="underline" style={{ color: 'var(--accent)' }}>Isla Tropicale (Mahogany Bay)</a>
+            )}
 
           </div>
           {place.photo && (
             <figure>
-              <img src={place.photo.src} alt={name} width={place.photo.width} height={place.photo.height} className="rounded-xl w-full h-auto" />
+              <img src={place.photo.src} alt={place.photo.caption ? localize(place.photo.caption, locale) : name} width={place.photo.width} height={place.photo.height} className="rounded-xl w-full h-auto" />
               <figcaption className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>
+                {place.photo.caption && <span className="block">{localize(place.photo.caption, locale)}</span>}
                 <a className="underline" href={place.photo.source}>{{ en: 'Photo source', es: 'Fuente de la foto', zh: '照片来源' }[locale]}</a>
               </figcaption>
             </figure>
