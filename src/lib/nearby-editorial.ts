@@ -215,7 +215,7 @@ export const visitHeadings = {
 
 export function practicalQuestions(slug: string, operator?: string): Array<{ q: LocalText; a: LocalText }> {
   const boat = ['little-french-key', 'big-french-key', 'maya-key', 'santa-elena'].includes(slug);
-  const booking = boat ? {
+  const booking: { q: LocalText; a: LocalText } = boat ? {
     q: ['Where should I arrange the return boat?', '¿Dónde coordino la lancha de vuelta?', '返程船在哪里约？'],
     a: ['Arrange the return at the outbound dock and save the operator’s contact before boarding. Confirm the pier and departure time together.', 'Coordina la vuelta en el muelle de salida y guarda el contacto antes de embarcar. Confirma a la vez el muelle y la hora.', '出发时就在登船码头约好返程，先保存船家联系方式，把返程码头和开船时间一起确认。'],
   } : operator ? {
@@ -225,5 +225,5 @@ export function practicalQuestions(slug: string, operator?: string): Array<{ q: 
     q: ['Where should I meet my driver for the return?', '¿Dónde me reúno con el conductor para volver?', '返程在哪里等司机？'],
     a: ['Choose a named landmark and save its map pin at drop-off, especially if the visit follows a coastline or includes side roads.', 'Elige un lugar con nombre y guarda su ubicación al bajar, sobre todo si el recorrido sigue la costa o pasa por desvíos.', '下车时选好有名称的地标并保存定位。沿海步行或经过支路时，同一定位更方便返程会合。'],
   };
-  return [booking as { q: LocalText; a: LocalText }];
+  return [booking];
 }
