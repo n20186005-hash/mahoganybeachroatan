@@ -26,7 +26,7 @@ export default function TopicLinks() {
           className="font-display text-3xl sm:text-4xl font-semibold mb-6"
           style={{ color: 'var(--text-primary)' }}
         >
-          More Roatán Cruise Guides
+          {{ en: 'More Roatán Cruise Guides', es: 'Más guías de cruceros en Roatán', zh: '更多罗阿坦岛邮轮指南' }[locale as 'en' | 'es' | 'zh']}
         </h2>
         <div className="w-12 h-0.5 mb-8" style={{ background: 'var(--accent)' }} />
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">

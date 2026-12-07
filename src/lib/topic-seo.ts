@@ -22,7 +22,7 @@ export function buildTopicBreadcrumbSchema(locale: string, slug: string, title: 
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
+        name: { es: 'Inicio', zh: '首页' }[locale as 'es' | 'zh'] || 'Home',
         item: `${BASE_URL}/${locale}`,
       },
       {

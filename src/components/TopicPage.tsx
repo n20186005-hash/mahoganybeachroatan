@@ -2,8 +2,9 @@ import { setRequestLocale, getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PortVisitorInfo from '@/components/PortVisitorInfo';
+import { nearbyLabels, type Locale } from '@/lib/nearby';
 import {
-  topicCanonical,
   buildTopicBreadcrumbSchema,
   buildTopicFaqSchema,
 } from '@/lib/topic-seo';
@@ -33,6 +34,7 @@ export default async function TopicPage({
     notFound();
   }
 
+  const labels = nearbyLabels[locale as Locale];
   const breadcrumb = buildTopicBreadcrumbSchema(locale, slug, topic.h1);
   const faqSchema = buildTopicFaqSchema(topic as LocaleMessages);
 
@@ -52,9 +54,9 @@ export default async function TopicPage({
       <main className="pt-24 pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           {/* Breadcrumb */}
-          <nav className="text-sm mb-6" style={{ color: 'var(--text-muted)' }} aria-label="Breadcrumb">
+          <nav className="text-sm mb-6" style={{ color: 'var(--text-muted)' }} aria-label={labels.home}>
             <a href={`/${locale}`} style={{ color: 'var(--accent)' }}>
-              Home
+              {labels.home}
             </a>
             <span className="mx-2">/</span>
             <span>{topic.h1}</span>
@@ -72,6 +74,8 @@ export default async function TopicPage({
           >
             {topic.intro}
           </p>
+
+          <PortVisitorInfo locale={locale as Locale} compare={slug === 'roatan-cruise-ports'} />
 
           {/* Sections */}
           {topic.sections?.map((section, i) => (
@@ -98,7 +102,7 @@ export default async function TopicPage({
                 className="font-display text-2xl font-semibold mb-4"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Frequently Asked Questions
+                {labels.faq}
               </h2>
               <div className="space-y-4">
                 {topic.faq.map((item, i) => (
@@ -136,7 +140,7 @@ export default async function TopicPage({
                 className="font-display text-xl font-semibold mb-4"
                 style={{ color: 'var(--text-primary)' }}
               >
-                {topic.relatedTitle || 'Related guides'}
+                {topic.relatedTitle || labels.related}
               </h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {topic.related.map((link, i) => (
@@ -167,6 +171,7 @@ export default async function TopicPage({
               </div>
             </section>
           ) : null}
+          <a className="inline-block mt-4 font-semibold underline" style={{ color: 'var(--accent)' }} href={`/${locale}/nearby`}>{labels.link}</a>
         </div>
       </main>
       <Footer />

@@ -1,20 +1,20 @@
 import { MetadataRoute } from 'next';
+import { places, nearbyLocales } from '@/lib/nearby';
+import { BASE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://mahoganybeachroatan.com';
-  const locales = ['en', 'es', 'zh'];
+  const baseUrl = BASE_URL;
   const routes = ['', '/privacy-policy', '/terms-of-service', '/cookie-settings'];
-  const topicRoutes = ['/roatan-cruise-ports', '/isla-tropicale-roatan'];
+  const topicRoutes = ['/roatan-cruise-ports', '/isla-tropicale-roatan', '/nearby', ...places.map(({ slug }) => `/nearby/${slug}`)];
 
   const sitemap: MetadataRoute.Sitemap = [];
 
-  for (const locale of locales) {
+  for (const locale of nearbyLocales) {
     for (const route of routes) {
       sitemap.push({
         url: `${baseUrl}/${locale}${route}`,
-        lastModified: new Date(),
         changeFrequency: route === '' ? 'weekly' : 'monthly',
         priority: route === '' ? 1 : 0.5,
       });
@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const route of topicRoutes) {
       sitemap.push({
         url: `${baseUrl}/${locale}${route}`,
-        lastModified: new Date(),
         changeFrequency: 'weekly',
         priority: 0.8,
       });

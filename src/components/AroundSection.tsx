@@ -1,6 +1,10 @@
-import { useTranslations, useMessages } from 'next-intl';
+import { nearbyLabels, type Locale } from '@/lib/nearby';
+import { useLocale, useTranslations, useMessages } from 'next-intl';
+
+const existingDestinations = ['west-bay-beach', 'west-end', 'gumbalimba-park'];
 
 export default function AroundSection() {
+  const locale = useLocale() as Locale;
   const t = useTranslations('around');
   const tMap = useTranslations('mapSection');
   const messages = useMessages() as any;
@@ -22,6 +26,9 @@ export default function AroundSection() {
         <p className="mb-8" style={{ color: 'var(--text-muted)' }}>{t('lead')}</p>
         <div className="w-12 h-0.5 mb-10" style={{ background: 'var(--accent)' }} />
 
+        <a href={`/${locale}/nearby`} className="inline-block font-semibold mb-6 underline" style={{ color: 'var(--accent)' }}>
+          {nearbyLabels[locale].link}
+        </a>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {items.map((item, i) => {
             const query = encodeURIComponent(
@@ -44,7 +51,9 @@ export default function AroundSection() {
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                   <h3 className="font-display text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    {item.name}
+                    {existingDestinations[i] ? (
+                      <a className="hover:underline" href={`/${locale}/nearby/${existingDestinations[i]}`}>{item.name}</a>
+                    ) : item.name}
                   </h3>
                 </div>
                 <p className="text-sm leading-relaxed flex-1" style={{ color: 'var(--text-secondary)' }}>
