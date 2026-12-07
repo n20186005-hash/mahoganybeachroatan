@@ -1,4 +1,4 @@
-import { nearbyLabels, type Locale } from '@/lib/nearby';
+import { nearbyLabels, places, localize, type Locale } from '@/lib/nearby';
 import { useLocale, useTranslations, useMessages } from 'next-intl';
 
 const existingDestinations = ['west-bay-beach', 'west-end', 'gumbalimba-park'];
@@ -26,6 +26,14 @@ export default function AroundSection() {
         <p className="mb-8" style={{ color: 'var(--text-muted)' }}>{t('lead')}</p>
         <div className="w-12 h-0.5 mb-10" style={{ background: 'var(--accent)' }} />
 
+        <div className="mb-8 flex flex-wrap gap-3">
+          {places.filter(({ slug }) => ['port-of-roatan', 'camp-bay-beach', 'diamond-rock'].includes(slug)).map((place) => (
+            <a key={place.slug} href={`/${locale}/nearby/${place.slug}`} className="rounded-xl px-4 py-2 underline"
+              style={{ color: 'var(--accent)', background: 'var(--card-bg)', border: '1px solid var(--border-color)' }}>
+              {localize(place.name, locale)}
+            </a>
+          ))}
+        </div>
         <a href={`/${locale}/nearby`} className="inline-block font-semibold mb-6 underline" style={{ color: 'var(--accent)' }}>
           {nearbyLabels[locale].link}
         </a>

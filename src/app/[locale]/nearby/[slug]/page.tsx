@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { buildTopicBreadcrumbSchema, buildTopicFaqSchema, buildTopicMetadata } from '@/lib/topic-seo';
 import { BASE_URL } from '@/lib/site';
+import { perspective, practicalQuestions, stewardship, visitHeadings } from '@/lib/nearby-editorial';
 import { nearbyRating } from '@/lib/nearby-ratings';
 import { nearbyLabels, places, localize, nearbyMap, eastEndSlugs, type Locale } from '@/lib/nearby';
 
@@ -34,6 +35,9 @@ export default async function NearbyPlace({ params }: Props) {
   const labels = nearbyLabels[locale];
   const name = localize(place.name, locale);
   const intro = localize(place.intro, locale);
+  const guide = visitHeadings[locale];
+  const management = stewardship(slug, place.operator);
+  const observation = localize(perspective[slug], locale);
   const map = nearbyMap(slug, place.name[0], place.area);
   const rating = nearbyRating(slug, locale);
   const questions = {
@@ -42,7 +46,10 @@ export default async function NearbyPlace({ params }: Props) {
     zh: ['怎么前往景点？', '到达后先游览哪里？', '什么时候该返回邮轮？'],
   }[locale];
   const answers = [localize(place.transport, locale), localize(place.advice, locale), labels.port];
-  const faq = questions.map((q, index) => ({ q, a: answers[index] }));
+  const faq = [
+    ...questions.map((q, index) => ({ q, a: answers[index] })),
+    ...practicalQuestions(slug, place.operator).map(({ q, a }) => ({ q: localize(q, locale), a: localize(a, locale) })),
+  ];
   const eastIndex = eastEndSlugs.indexOf(slug);
   const related = eastIndex === -1
     ? places.filter((entry) => entry.area === place.area && entry.slug !== slug).slice(0, 4)
@@ -87,6 +94,11 @@ export default async function NearbyPlace({ params }: Props) {
             )}
 
           </div>
+          <section className="rounded-xl p-5" style={{ background: 'var(--card-bg)', border: '1px solid var(--border-color)' }}>
+            <h2 className="font-display text-2xl font-semibold mb-3">{locale === 'zh' ? `${guide.about}${name}` : `${guide.about} ${name}`}</h2>
+            <p>{localize(management.text, locale)}</p>
+            <p className="mt-2 text-sm"><a className="underline" href={management.source ?? place.source}>{guide.localSource}</a></p>
+          </section>
           {place.photo && (
             <figure>
               <img src={place.photo.src} alt={place.photo.caption ? localize(place.photo.caption, locale) : name} width={place.photo.width} height={place.photo.height} className="rounded-xl w-full h-auto" />
@@ -105,15 +117,20 @@ export default async function NearbyPlace({ params }: Props) {
             </dl>
           </section>
           <section>
-            <h2 className="font-display text-2xl font-semibold mb-3">{labels.visit}</h2>
-            <p>{localize(place.advice, locale)}</p>
+            <h2 className="font-display text-2xl font-semibold mb-3">{guide.route}</h2>
+            <ol className="list-decimal pl-6 space-y-2">
+              <li>{localize(place.transport, locale)}</li>
+              <li>{localize(place.advice, locale)}</li>
+            </ol>
+          </section>
+          <section>
+            <h2 className="font-display text-2xl font-semibold mb-3">{guide.perspective}</h2>
+            <p>{observation}</p>
           </section>
           <section>
             <h2 className="font-display text-2xl font-semibold mb-3">{labels.getting}</h2>
-            <ol className="list-decimal pl-6 space-y-2">
-              <li>{labels.port}</li>
-              <li>{localize(place.transport, locale)}</li>
-            </ol>
+            <p className="mb-3">{labels.port}</p>
+            <a href={map} className="underline" style={{ color: 'var(--accent)' }}>{labels.map}</a>
           </section>
           <section>
             <h2 className="font-display text-2xl font-semibold mb-3">{labels.reviews}</h2>
