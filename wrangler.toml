@@ -1,5 +1,5 @@
 # Cloudflare Workers 配置（静态站点 + /api/weather、/api/tide 边缘代理）
-name = "mahoganybay-roatan"
+name = "mahoganybeachroatan"
 main = "worker/index.js"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
