@@ -44,6 +44,9 @@ export default async function LocaleLayout({
   return (
     <html lang={langMap[locale] || 'zh-CN'} suppressHydrationWarning>
       <head>
+    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />
+    <template data-adsense-disabled="" dangerouslySetInnerHTML={{ __html: "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634\" crossorigin=\"anonymous\"></script>" }} />
+
         <meta name="theme-color" content="#2d6375" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0a1f28" media="(prefers-color-scheme: dark)" />
         <meta name="mobile-web-app-capable" content="yes" />
