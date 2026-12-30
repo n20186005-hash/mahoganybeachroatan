@@ -1,7 +1,7 @@
 {
   "weather": {
-    "title": "Clima en vivo y pronóstico por varios días",
-    "subtitle": "Condiciones actuales en Coxen Hole y la tendencia de los próximos días, para saber si llevar paraguas o planear un baño de mar.",
+    "title": "Pronóstico para Roatán",
+    "subtitle": "Antes de salir, consulta la región de Islas de la Bahía en el pronóstico de Honduras.",
     "updated": "Actualizado",
     "now": "Ahora",
     "feelsLike": "Sensación",
@@ -57,11 +57,13 @@
       "riskStorm": "Riesgo de rayos: no se resguarde en la playa, bajo árboles ni en zonas altas.",
       "riskWind": "Viento muy fuerte: aléjese de las rocas de la costa, árboles secos y estructuras temporales; la mayoría de actividades marinas se cancelan.",
       "riskFog": "Poca visibilidad: los ferris y vuelos pueden sufrir retrasos; viaje despacio y atento al tráfico."
-    }
+    },
+    "guidance": "Revisa la fecha de emisión y las horas de validez. Si se prevé lluvia, prepara una alternativa bajo techo.",
+    "official": "Pronóstico regional de CENAOS"
   },
   "tide": {
     "title": "Mareas y estado del mar",
-    "subtitle": "Marea alta, marea baja y cuándo meterse al agua",
+    "subtitle": "Antes de nadar o salir en lancha",
     "nowLabel": "Ahora mismo",
     "rising": "La marea está subiendo",
     "falling": "La marea está bajando",
@@ -90,7 +92,9 @@
     "loading": "Leyendo las mareas de Roatán…",
     "errorTitle": "Los datos de marea no están disponibles ahora",
     "errorHint": "Inténtelo de nuevo en unos minutos o consulte el cartel de mareas en la playa.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "guidance": "Consulta las mareas y los avisos en la playa. Confirma las salidas con el operador. El parte regional no sustituye una tabla de mareas de la playa.",
+    "official": "Boletines meteorológicos de CENAOS"
   },
   "facilities": {
     "title": "Servicios al visitante e instalaciones cercanas",
@@ -142,7 +146,7 @@
   "seasonPlan": {
     "title": "Tabla de estrategia por temporada",
     "subtitle": "Cómo cambian el clima, el agua y la fauna a lo largo del año en Roatán.",
-    "basedOn": "Guía general basada en patrones climáticos promedio de largo plazo; combínela con el clima en vivo de esta página y los avisos oficiales antes de viajar.",
+    "basedOn": "Estas tendencias estacionales se basan en promedios históricos. Consulta el pronóstico oficial y los avisos locales antes de viajar.",
     "columns": {
       "season": "Temporada",
       "weather": "Clima",
@@ -711,7 +715,7 @@
   },
   "privacy": {
     "title": "Política de Privacidad",
-    "lastUpdated": "Última actualización: junio de 2026",
+    "lastUpdated": "Última actualización: diciembre de 2026",
     "sections": [
       {
         "heading": "1. Información que Recopilamos",
@@ -723,7 +727,7 @@
       },
       {
         "heading": "3. Servicios de Terceros",
-        "content": "Nuestro sitio web puede utilizar servicios de terceros como Google Maps (para mapas integrados y datos de ubicación), Google Analytics (para análisis de tráfico) y servicios de alojamiento de imágenes. Estos servicios tienen sus propias políticas de privacidad."
+        "content": "Nuestro sitio web puede utilizar servicios de terceros como Google Maps (para mapas integrados y datos de ubicación), Google Analytics (para análisis de tráfico) y servicios de alojamiento de imágenes. Estos servicios tienen sus propias políticas de privacidad. Al abrir un enlace de afiliado de Trip.com se envían identificadores de referencia a Trip.com. La plataforma puede usar cookies para atribuir reservas según su política de privacidad. Podemos recibir una comisión. Aquí no solicitamos datos de reserva ni de pago."
       },
       {
         "heading": "4. Sus Derechos",
@@ -733,7 +737,7 @@
   },
   "terms": {
     "title": "Términos de Servicio",
-    "lastUpdated": "Última actualización: junio de 2026",
+    "lastUpdated": "Última actualización: diciembre de 2026",
     "sections": [
       {
         "heading": "1. Aceptación de los Términos",
@@ -741,7 +745,7 @@
       },
       {
         "heading": "2. Uso del Contenido",
-        "content": "Todo el contenido de este sitio web es solo para fines informativos. Somos un sitio web independiente de información turística de terceros, no afiliado con ningún atractivo turístico, agencia gubernamental u operador comercial."
+        "content": "Esta guía independiente es informativa y no representa al puerto, a los atractivos ni a las autoridades. Podemos recibir comisiones por reservas opcionales en Trip.com. No vendemos ni operamos excursiones. Antes de pagar, revisa en Trip.com el proveedor, precio final, punto de encuentro y condiciones de cancelación."
       },
       {
         "heading": "3. Exactitud de la Información",
@@ -759,7 +763,7 @@
   },
   "cookieSettings": {
     "title": "Configuración de Cookies",
-    "description": "Última actualización: junio de 2026\n\nUtilizamos cookies para mejorar su experiencia de navegación. Puede gestionar sus preferencias a continuación.",
+    "description": "Última actualización: diciembre de 2026\n\nUtilizamos cookies para mejorar su experiencia de navegación. Puede gestionar sus preferencias a continuación.\n\nEstos ajustes solo se aplican a este sitio. Al seguir un enlace de afiliado, Trip.com gestiona sus propias cookies.",
     "essential": {
       "title": "Cookies Esenciales",
       "description": "Estas cookies son esenciales para el funcionamiento correcto del sitio web y no se pueden deshabilitar.",
@@ -767,12 +771,12 @@
     },
     "analytics": {
       "title": "Cookies de Análisis",
-      "description": "Nos ayudan a comprender cómo interactúan los visitantes con nuestro sitio web mediante la recopilación de datos de uso anónimos.",
+      "description": "Sin una preferencia guardada, el análisis se carga por defecto salvo en el mapa de rutas. Los cambios guardados se aplican al volver a cargar la página.",
       "items": [
         {
           "name": "Google Analytics",
-          "status": "Activo",
-          "description": "Recopila información anónima sobre cómo los visitantes utilizan nuestro sitio web."
+          "status": "Opcional",
+          "description": "Sin una preferencia guardada, el análisis se carga por defecto salvo en el mapa de rutas. Los cambios guardados se aplican al volver a cargar la página."
         }
       ]
     },

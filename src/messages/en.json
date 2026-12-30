@@ -1,7 +1,7 @@
 {
   "weather": {
-    "title": "Live Weather & Multi-Day Forecast",
-    "subtitle": "Current conditions around Coxen Hole and the trend for the coming days, so you know whether to pack an umbrella or plan a swim.",
+    "title": "Roatán weather outlook",
+    "subtitle": "Check the Bay Islands region in the Honduran forecast before you leave.",
     "updated": "Updated",
     "now": "Now",
     "feelsLike": "Feels like",
@@ -57,11 +57,13 @@
       "riskStorm": "Lightning risk: do not shelter on the beach, under trees or on high ground.",
       "riskWind": "Very strong wind: stay away from coastal rocks, dead trees and temporary structures; most marine activities are cancelled.",
       "riskFog": "Poor visibility: ferries and flights may be delayed — travel slowly and watch the traffic."
-    }
+    },
+    "guidance": "Check the issue date and the hours covered. Keep an indoor alternative if rain is expected.",
+    "official": "Regional forecast · CENAOS"
   },
   "tide": {
     "title": "Tides & Sea Conditions",
-    "subtitle": "High tide, low tide and when to get in the water",
+    "subtitle": "Before swimming or taking a boat",
     "nowLabel": "Right now",
     "rising": "Tide is rising",
     "falling": "Tide is falling",
@@ -90,7 +92,9 @@
     "loading": "Reading Roatan tide times…",
     "errorTitle": "Tide data is unavailable right now",
     "errorHint": "Please try again shortly, or check the tide board on the beach.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "guidance": "Check local tide times and beach notices at the shore. Ask the operator about departures. The regional weather report does not provide a beach-specific tide table.",
+    "official": "Weather bulletins · CENAOS"
   },
   "facilities": {
     "title": "Visitor Services & Nearby Facilities",
@@ -142,7 +146,7 @@
   "seasonPlan": {
     "title": "Seasonal Visit Planner",
     "subtitle": "How weather, water and wildlife change through the year around Roatán.",
-    "basedOn": "A general guide based on long-term seasonal climate patterns; combine it with the live weather above and any official advisories before you go.",
+    "basedOn": "These seasonal patterns are long-term averages. Check the official forecast and local advisories before you travel.",
     "columns": {
       "season": "Period",
       "weather": "Weather & Climate",
@@ -711,7 +715,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last Updated: June 2026",
+    "lastUpdated": "Last Updated: December 2026",
     "sections": [
       {
         "heading": "1. Information We Collect",
@@ -723,7 +727,7 @@
       },
       {
         "heading": "3. Third-Party Services",
-        "content": "Our website may use third-party services such as Google Maps (for embedded maps and location data), Google Analytics (for traffic analysis), and image hosting services. These services have their own privacy policies."
+        "content": "Our website may use third-party services such as Google Maps (for embedded maps and location data), Google Analytics (for traffic analysis), and image hosting services. These services have their own privacy policies. Opening a Trip.com affiliate link sends referral identifiers to Trip.com. It may use cookies to attribute bookings under its own privacy policy. We may receive a commission. We do not take booking or payment details on this site."
       },
       {
         "heading": "4. Your Rights",
@@ -733,7 +737,7 @@
   },
   "terms": {
     "title": "Terms of Service",
-    "lastUpdated": "Last Updated: June 2026",
+    "lastUpdated": "Last Updated: December 2026",
     "sections": [
       {
         "heading": "1. Acceptance of Terms",
@@ -741,7 +745,7 @@
       },
       {
         "heading": "2. Use of Content",
-        "content": "All content on this website is for informational purposes only. We are an independent third-party travel information website, not affiliated with any tourist attractions, government agencies, or commercial operators."
+        "content": "This independent guide provides information only and does not represent the port, attractions or government agencies. We may earn commissions from optional Trip.com bookings. We do not sell or operate tours. Check the provider, final price, pickup arrangements and cancellation terms on Trip.com before paying."
       },
       {
         "heading": "3. Accuracy of Information",
@@ -759,7 +763,7 @@
   },
   "cookieSettings": {
     "title": "Cookie Settings",
-    "description": "Last Updated: June 2026\n\nWe use cookies to improve your browsing experience. You can manage your preferences below.",
+    "description": "Last Updated: December 2026\n\nWe use cookies to improve your browsing experience. You can manage your preferences below.\n\nThese settings apply to this site only. Trip.com manages its own cookies after you follow a referral link.",
     "essential": {
       "title": "Essential Cookies",
       "description": "These cookies are essential for the website to function properly and cannot be disabled.",
@@ -767,12 +771,12 @@
     },
     "analytics": {
       "title": "Analytics Cookies",
-      "description": "They help us understand how visitors interact with our website by collecting anonymous usage data.",
+      "description": "Without a saved choice, analytics loads by default except on the travel map. Saved changes apply on the next page load.",
       "items": [
         {
           "name": "Google Analytics",
-          "status": "Active",
-          "description": "It collects anonymous information about how visitors use our website."
+          "status": "Optional",
+          "description": "Without a saved choice, analytics loads by default except on the travel map. Saved changes apply on the next page load."
         }
       ]
     },
