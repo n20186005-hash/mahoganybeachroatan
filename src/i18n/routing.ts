@@ -10,6 +10,7 @@ export const routing = defineRouting({
   localePrefix: 'always',
   pathnames: {
     '/': '/',
+    '/roatan-travel-map': '/roatan-travel-map',
     '/nearby': '/nearby',
     '/nearby/[slug]': '/nearby/[slug]',
     '/privacy-policy': '/privacy-policy',

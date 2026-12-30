@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BASE_URL;
   const routes = ['', '/privacy-policy', '/terms-of-service', '/cookie-settings'];
-  const topicRoutes = ['/roatan-cruise-ports', '/isla-tropicale-roatan', '/nearby', ...places.map(({ slug }) => `/nearby/${slug}`)];
+  const topicRoutes = ['/roatan-travel-map', '/roatan-cruise-ports', '/isla-tropicale-roatan', '/nearby', ...places.map(({ slug }) => `/nearby/${slug}`)];
 
   const sitemap: MetadataRoute.Sitemap = [];
 

@@ -75,7 +75,7 @@ export default async function LocaleLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){ dataLayer.push(arguments); }
               (function () {
-                var allowed = true;
+                var allowed = !window.location.pathname.split('/').includes('roatan-travel-map');
                 try {
                   var prefs = JSON.parse(localStorage.getItem('cookiePrefs') || 'null');
                   if (prefs && typeof prefs.analytics === 'boolean') {
